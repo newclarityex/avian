@@ -783,7 +783,7 @@ impl<C: AnyCollider> NarrowPhase<'_, '_, C> {
 
                 // TODO: This condition is pretty arbitrary, mainly to skip dense trimeshes.
                 //       If we let Parry handle contact matching, this wouldn't be needed.
-                if contacts.manifolds.len() <= 4 && self.config.match_contacts {
+                if contacts.manifolds.len() <= 10 && self.config.match_contacts {
                     // TODO: Cache this?
                     let distance_threshold = 0.1 * self.length_unit.0;
 
